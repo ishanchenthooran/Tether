@@ -1,7 +1,5 @@
 # Tether PRD
 
-Dec 13, 2026 · @Ishan
-
 ## Summary
 
 **Tether turns the concepts you didn't know in a coffee chat into ones you can confidently discuss in your next one.**
