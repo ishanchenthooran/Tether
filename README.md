@@ -35,4 +35,18 @@ Tether is built for Waterloo co-op students doing technical networking chats.
 
 ## Getting started
 
-Setup instructions will be added once the app is scaffolded (task T1 in the implementation plan).
+Requires Node 24.
+
+```bash
+npm install
+cp .env.example .env.local   # then fill in the values
+npm run dev                  # http://localhost:3000
+```
+
+Checks:
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+```

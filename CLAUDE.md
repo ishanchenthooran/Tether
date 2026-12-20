@@ -11,7 +11,7 @@ Next.js (App Router, TypeScript) on Vercel · Supabase (Postgres, pgvector, Auth
 ## Commands
 ```bash
 npm run dev          # local app
-npm run typecheck    # tsc --noEmit
+npm run typecheck    # next typegen && tsc --noEmit
 npm run lint
 npm test             # vitest
 npm run eval         # golden set (no DB)
