@@ -44,3 +44,22 @@ Env vars (`.env.local`, never committed; names in `.env.example`): Supabase URL 
 - Plan before code: explain the approach, files and tests, then wait for approval.
 - One task per change, with no unrelated refactors. Finish with: files changed, the flow, decisions, assumptions, and checks run (typecheck, lint, tests, manual).
 - Don't commit, push or touch the hosted Supabase project unless asked. One branch per task.
+
+## Working mode and checkpoints
+- **Each task:** plan in Plan mode and wait for approval, then build in auto mode.
+- **Always stop and ask before:**
+  - any command against the hosted Supabase project (link, db push, remote SQL, type generation from remote)
+  - git push, or merging into `main`
+  - changing a migration or RLS policy after it's applied
+  - changing auth
+  - adding or removing a dependency
+  - touching `.env` files or secrets
+  - deleting files outside the task's scope
+  - changing shared contracts (API types, schemas) beyond what the plan approved
+- **End of every task:** stop before committing and report:
+  1. Files changed
+  2. Key architecture decisions
+  3. Security-relevant changes (auth, RLS, secrets, user data, LLM input handling)
+  4. Anything you were unsure about
+  5. Checks run, with results
+- `.claude/settings.json` backs part of this with "ask" rules: `git push` and Supabase CLI commands always prompt.
