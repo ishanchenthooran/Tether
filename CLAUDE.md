@@ -16,8 +16,11 @@ npm run lint
 npm test             # vitest
 npm run eval         # golden set (no DB)
 npx supabase migration new <name>
-npx supabase db push                                            # apply migrations to the hosted project (no Docker)
-npx supabase gen types typescript --linked > lib/db/types.ts    # after every migration
+# Supabase CLI 3.x targets the local stack by default; --remote means the hosted project (no Docker)
+npx supabase db push --remote --dry-run                         # preview; always run before the real push
+npx supabase db push --remote                                   # apply migrations
+npx supabase migration list --remote                            # compare local and remote history
+npx supabase gen types typescript --remote --schema public > lib/db/types.ts    # after every migration
 ```
 Env vars (`.env.local`, never committed; names in `.env.example`): Supabase URL + anon/publishable key, `OPENAI_API_KEY`. **The app never uses the service-role key.**
 
@@ -48,18 +51,20 @@ Env vars (`.env.local`, never committed; names in `.env.example`): Supabase URL 
 ## Working mode and checkpoints
 - **Each task:** plan in Plan mode and wait for approval, then build in auto mode.
 - **Always stop and ask before:**
-  - any command against the hosted Supabase project (link, db push, remote SQL, type generation from remote)
-  - git push, or merging into `main`
+  - any command that links to or can change the hosted Supabase project (link, db push, remote SQL)
+  - git push, or any merge (including into `main`)
   - changing a migration or RLS policy after it's applied
   - changing auth
   - adding or removing a dependency
   - touching `.env` files or secrets
   - deleting files outside the task's scope
   - changing shared contracts (API types, schemas) beyond what the plan approved
+- **No approval needed:** read-only Supabase commands (`gen types`, `migration list`).
+- **`--yes` on a production command:** only when Ishan has approved that exact command, flag included, in this session. If the CLI asks for confirmation, stop and show the full command.
 - **End of every task:** stop before committing and report:
   1. Files changed
   2. Key architecture decisions
   3. Security-relevant changes (auth, RLS, secrets, user data, LLM input handling)
   4. Anything you were unsure about
   5. Checks run, with results
-- `.claude/settings.json` backs part of this with "ask" rules: `git push` and Supabase CLI commands always prompt.
+- `.claude/settings.json` backs part of this with "ask" rules: `git push` and risky Supabase commands always prompt; `gen types` and `migration list` are allowed.

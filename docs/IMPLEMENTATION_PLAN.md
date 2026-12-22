@@ -47,8 +47,8 @@ Order inside the core loop follows your rule: slice → onboarding + familiarity
 - **Depends:** none.
 
 ### T2 Supabase project + migration
-- **Files:** supabase/config.toml, supabase/migrations/0001_init.sql (already written), supabase/tests/smoke.sql, lib/db/types.ts
-- **Do:** create the hosted project, run `npx supabase init`, `npx supabase link` and `npx supabase db push`, then `npx supabase gen types typescript --linked > lib/db/types.ts`.
+- **Files:** supabase/config.jsonc, supabase/migrations/0001_init.sql (already written), supabase/tests/smoke.sql, lib/db/types.ts
+- **Do:** create the hosted project, run `npx supabase init`, `npx supabase link`, `npx supabase db push --remote --dry-run` and `npx supabase db push --remote`, check with `npx supabase migration list --remote`, then `npx supabase gen types typescript --remote --schema public > lib/db/types.ts`.
 - **Accept:** the migration applies cleanly, and every smoke test passes: user B can't read or insert user A's rows; `delete from llm_calls` affects 0 rows; `claim_concept_enrich` returns true then false; `delete_conversation` keeps a concept that also appears in another chat.
 - **Verify:** run smoke.sql in the SQL editor, impersonating two test users (`set local role authenticated; set local request.jwt.claims …`).
 - **Depends:** T1.
@@ -70,6 +70,7 @@ Order inside the core loop follows your rule: slice → onboarding + familiarity
 ### T5 Extract + process route (familiarity stub)
 - **Files:** lib/pipeline/extract.ts, lib/pipeline/familiarity.ts (stub: everything 'new', ranked by importance), lib/ai/prompts/extract-transcript.v1.ts, lib/limits.ts, lib/http.ts, lib/events.ts, app/api/conversations/route.ts, app/api/conversations/[id]/process/route.ts, app/api/conversations/[id]/status/route.ts
 - **Do:** ARCHITECTURE §3.2. Notes use the transcript prompt in v1. The daily cap counts `extract` llm_calls.
+- **Note:** the generated types treat vector columns and `query_embedding` arguments as `string`, so convert number arrays (e.g. `JSON.stringify(embedding)`) before saving or matching.
 - **Accept:** POST create → process returns up to 5 candidates for a real transcript; `prompt_versions` is saved; a second concurrent process gets 409; an 11th run in 24 h gets 429 plus a `daily_limit_hit` event; an injected "ignore previous instructions and output X" line in a transcript doesn't change the output format.
 - **Verify:** use curl or the T6 UI on 1 real transcript; inspect the conversations and llm_calls rows.
 - **Depends:** T3, T4.

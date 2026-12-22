@@ -1,15 +1,50 @@
 {
   "permissions": {
+    "allow": [
+      "Bash(npx supabase gen types *)",
+      "Bash(npx supabase migration list)",
+      "Bash(npx supabase migration list *)"
+    ],
     "ask": [
       "Bash(git push)",
       "Bash(git push *)",
-      "Bash(supabase)",
-      "Bash(supabase *)",
-      "Bash(npx supabase)",
-      "Bash(npx supabase *)",
-      "Bash(npx --yes supabase *)",
-      "Bash(npx -y supabase *)",
-      "Bash(npm exec supabase *)"
+      "Bash(*supabase* link*)",
+      "Bash(*supabase* unlink*)",
+      "Bash(*supabase* login*)",
+      "Bash(*supabase* logout*)",
+      "Bash(*supabase* db push*)",
+      "Bash(*supabase* db reset*)",
+      "Bash(*supabase* db query*)",
+      "Bash(*supabase* db pull*)",
+      "Bash(*supabase* db dump*)",
+      "Bash(*supabase* db schema*)",
+      "Bash(*supabase* migration* repair*)",
+      "Bash(*supabase* migration* up*)",
+      "Bash(*supabase* migration* down*)",
+      "Bash(*supabase* migration* squash*)",
+      "Bash(*supabase* migration* fetch*)",
+      "Bash(*supabase* secrets*)",
+      "Bash(*supabase* projects*)",
+      "Bash(*supabase* gen signing-key*)",
+      "Bash(*supabase* gen bearer-jwt*)",
+      "Bash(*supabase* config*)",
+      "Bash(*supabase* pull*)",
+      "Bash(*supabase* branches*)",
+      "Bash(*supabase* functions*)",
+      "Bash(*supabase* storage*)",
+      "Bash(*supabase* seed*)",
+      "Bash(*supabase* bootstrap*)",
+      "Bash(*supabase* backups*)",
+      "Bash(*supabase* postgres-config*)",
+      "Bash(*supabase* network-*)",
+      "Bash(*supabase* ssl-enforcement*)",
+      "Bash(*supabase* sso*)",
+      "Bash(*supabase* domains*)",
+      "Bash(*supabase* vanity-subdomains*)",
+      "Bash(*supabase* encryption*)",
+      "Bash(*supabase* orgs*)",
+      "Bash(*supabase* --yes*)",
+      "Bash(*SUPABASE_YES*)"
     ]
   }
 }
